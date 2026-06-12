@@ -1,0 +1,89 @@
+/* Variables de Color Modernas */
+:root {
+    --bg-dark-premium: #121214;
+    --card-hover-bg: #1a1a1e;
+    --text-gradient: linear-gradient(45deg, #3b82f6, #8b5cf6);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #334155;
+    background-color: #f8fafc;
+}
+
+.gradient-text {
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.portfolio-card {
+    border: none;
+    border-radius: 16px;
+    background: #ffffff;
+    transition: var(--transition-smooth);
+    overflow: hidden;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+.skill-badge {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: var(--transition-smooth);
+    border: 1px solid #e2e8f0;
+}
+
+.skill-badge:hover {
+    background: var(--text-gradient);
+    color: #ffffff;
+    border-color: transparent;
+    transform: scale(1.05);
+}
+
+.btn-custom-dark {
+    background-color: var(--bg-dark-premium);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.btn-custom-dark:hover {
+    background-color: #27272a;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-header-cv {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    backdrop-filter: blur(5px);
+}
+
+.btn-header-cv:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}

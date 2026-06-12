@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ proyecto.nombre_es if lang == 'es' else proyecto.nombre_en }} | Detalles{% endblock %}
+
+{% block content %}
+    <div class="container my-5 py-4" style="max-width: 900px;">
+        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary px-3 py-2 rounded-3 mb-4 fw-medium">
+            {{ t['btn_volver'] }}
+        </a>
+        
+        <div class="bg-white p-5 rounded-4 shadow-sm border">
+            <h1 class="display-4 fw-bold text-dark m-0 mb-4">
+                {{ proyecto.nombre_es if lang == 'es' else proyecto.nombre_en }}
+            </h1>
+            
+            <div class="p-3 bg-light rounded-3 mb-4 border">
+                <span class="text-dark fw-bold d-block mb-1 small text-uppercase tracking-wider">{{ t['stack_utilizado'] }}</span>
+                <span class="text-primary fw-medium">{{ proyecto.tecnologias }}</span>
+            </div>
+            
+            <hr class="my-4 text-muted">
+            
+            <h4 class="fw-bold text-dark mb-3">{{ t['sobre_proy'] }}</h4>
+            <p class="fs-5 text-secondary lh-lg" style="white-space: pre-line;">
+                {{ proyecto.descripcion_es if lang == 'es' else proyecto.descripcion_en }}
+            </p>
+            
+            <div class="mt-5 d-flex flex-wrap gap-3">
+                {% if proyecto.link_repo %}
+                    <a href="{{ proyecto.link_repo }}" target="_blank" class="btn btn-custom-dark btn-lg px-4 fs-6">
+                        {{ t['btn_repo'] }}
+                    </a>
+                {% endif %}
+                {% if proyecto.link_deploy %}
+                    <a href="{{ proyecto.link_deploy }}" target="_blank" class="btn btn-success btn-lg px-4 fs-6 shadow-sm">
+                        {{ t['btn_web'] }}
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

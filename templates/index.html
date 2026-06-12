@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Juan Cruz | Portfolio{% endblock %}
+
+{% block content %}
+    <section id="quien-soy" class="container my-5 py-5 text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-3 fw-bold mb-3">{{ t['hero_hola'] }} <span class="gradient-text">Juan Cruz Vazquez</span></h1>
+                <p class="fs-4 text-muted mb-4">{{ t['hero_sub'] }}</p>
+                <p class="lead text-secondary lh-lg">{{ t['hero_desc'] }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="bg-white py-5 my-5 border-top border-bottom">
+        <div class="container text-center py-3">
+            <h2 class="fw-bold mb-2">{{ t['hab_titulo'] }}</h2>
+            <p class="text-muted mb-5">{{ t['hab_sub'] }}</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                {% for hab in habilidades %}
+                    <div class="skill-badge shadow-sm">{{ hab }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="container my-5 py-4">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold display-5">{{ t['proy_titulo'] }}</h2>
+            <p class="text-muted fs-5">{{ t['proy_sub'] }}</p>
+        </div>
+        
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+            <a href="{{ url_for('home') }}#proyectos" 
+               class="btn btn-sm {% if not tech_filter %}btn-dark{% else %}btn-outline-dark{% endif %} rounded-pill px-3 fw-medium">
+                {{ t['filtro_todas'] }}
+            </a>
+            
+            {% for tech in lista_techs %}
+                <a href="{{ url_for('home', tech=tech) }}#proyectos" 
+                   class="btn btn-sm {% if tech_filter == tech %}btn-primary shadow-sm{% else %}btn-outline-primary{% endif %} rounded-pill px-3 fw-medium transition-smooth">
+                    {{ tech }}
+                </a>
+            {% endfor %}
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for proy in proyectos %}
+            <div class="col">
+                <div class="card h-100 shadow-sm portfolio-card">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <span class="badge bg-light text-primary mb-3 align-self-start py-2 px-3 rounded-pill border fw-bold text-uppercase" style="font-size: 0.75rem;">
+                            Proyecto #{{ proy.id }}
+                        </span>
+                        
+                        <h4 class="card-title fw-bold text-dark mb-3">
+                            {{ proy.nombre_es if lang == 'es' else proy.nombre_en }}
+                        </h4>
+                        <p class="card-text text-muted flex-grow-1 lh-relaxed">
+                            {% set desc = proy.descripcion_es if lang == 'es' else proy.descripcion_en %}
+                            {{ desc[:130] }}{% if desc|length > 130 %}...{% endif %}
+                        </p>
+                        
+                        <div class="my-3 pt-3 border-top">
+                            <span class="text-dark small d-block mb-2 fw-semibold">Tecnologías Clave:</span>
+                            <div class="text-muted small text-truncate">{{ proy.tecnologias }}</div>
+                        </div>
+                        <a href="{{ url_for('ver_proyecto', proyecto_id=proy.id) }}" class="btn btn-custom-dark w-100 mt-2">
+                            {{ t['btn_ver'] }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="p-5 border rounded-3 bg-white shadow-sm">
+                    <p class="text-muted fs-5 mb-0">No se encontraron proyectos con la tecnología seleccionada.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

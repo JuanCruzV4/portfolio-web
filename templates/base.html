@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Juan Cruz | Portfolio{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">JCV<span class="text-primary">.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto gap-2 align-items-center">
+                    <a class="nav-link px-3" href="{{ url_for('home') }}#quien-soy">{{ t['nav_quien'] }}</a>
+                    <a class="nav-link px-3" href="{{ url_for('home') }}#habilidades">{{ t['nav_hab'] }}</a>
+                    <a class="nav-link px-3 text-white fw-medium" href="{{ url_for('home') }}#proyectos">{{
+                        t['nav_proy'] }}</a>
+
+                    <div class="ms-3 d-flex gap-2">
+                        <a href="{{ url_for('set_language', lang='es') }}"
+                            class="btn btn-sm {% if lang == 'es' %}btn-light fw-bold{% else %}btn-outline-light{% endif %}">ES</a>
+                        <a href="{{ url_for('set_language', lang='en') }}"
+                            class="btn btn-sm {% if lang == 'en' %}btn-light fw-bold{% else %}btn-outline-light{% endif %}">EN</a>
+                    </div>
+
+                    <a href="{{ url_for('descargar_cv') }}" class="btn-header-cv px-3 py-2 ms-lg-4 fw-medium text-sm"
+                        data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ t['tooltip_cv'] }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                            class="bi bi-briefcase" viewBox="0 0 16 16">
+                            <path
+                                d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v8A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5zm1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 .772 0zM1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5z" />
+                        </svg>
+                        {{ t['btn_cv'] }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow-1">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-dark text-white text-center py-5 mt-5 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <p class="mb-2 fw-bold fs-5 text-white-50">Juan Cruz Vazquez</p>
+            <p class="mb-0 text-muted small">&copy; 2026 - {{ t['nav_proy'] }} | Flask & PostgreSQL</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+    <script>
+        // 1. Antes de abandonar o recargar la página, guardamos las coordenadas
+        window.addEventListener("beforeunload", function () {
+            sessionStorage.setItem("scrollPos", window.scrollY);
+            sessionStorage.setItem("scrollUrl", window.location.pathname);
+        });
+
+        // 2. Apenas carga la nueva vista, revisamos si teníamos coordenadas guardadas
+        document.addEventListener("DOMContentLoaded", function () {
+            let savedPos = sessionStorage.getItem("scrollPos");
+            let savedUrl = sessionStorage.getItem("scrollUrl");
+
+            // Si hay posición y estamos recargando la MISMA vista (ej. "/" a "/")
+            if (savedPos && savedUrl === window.location.pathname) {
+
+                // Apagamos el scroll suave de tu CSS para evitar el "patinazo" visual
+                let htmlEl = document.documentElement;
+                let originalBehavior = window.getComputedStyle(htmlEl).scrollBehavior;
+                htmlEl.style.scrollBehavior = 'auto';
+
+                // Teletransportamos la vista a la posición exacta
+                window.scrollTo(0, parseInt(savedPos));
+
+                // Volvemos a encender el scroll suave para los botones normales
+                setTimeout(() => {
+                    htmlEl.style.scrollBehavior = originalBehavior;
+                }, 0);
+            }
+
+            // Limpiamos la memoria para evitar errores futuros
+            sessionStorage.removeItem("scrollPos");
+            sessionStorage.removeItem("scrollUrl");
+        });
+    </script>
+</body>
+
+</html>
+</body>
+
+</html>
