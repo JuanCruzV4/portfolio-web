@@ -5,3 +5,4 @@ venv/
 .venv/
 instance/
 portfolio.db
+seed.py
