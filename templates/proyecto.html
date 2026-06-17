@@ -4,50 +4,86 @@
 
 {% block content %}
 <div class="container my-5 py-4" style="max-width: 900px;">
-    <a href="{{ url_for('home') }}" class="btn btn-outline-secondary px-3 py-2 rounded-3 mb-4 fw-medium">
+    <a href="{{ url_for('home') }}#proyectos" class="btn btn-outline-secondary px-3 py-2 rounded-3 mb-4 fw-medium">
         {{ t['btn_volver'] }}
     </a>
 
-    <div class="bg-white p-5 rounded-4 shadow-sm border">
+    <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border position-relative">
         <h1 class="display-4 fw-bold text-dark m-0 mb-4">
             {{ proyecto.nombre_es if lang == 'es' else proyecto.nombre_en }}
         </h1>
 
-        <div class="p-3 bg-light rounded-3 mb-4 border">
-            <span class="text-dark fw-bold d-block mb-1 small text-uppercase tracking-wider">{{ t['stack_utilizado']
-                }}</span>
-            <span class="text-primary fw-medium">{{ proyecto.tecnologias }}</span>
+        {% if proyecto.imagen_url %}
+            {% set imagenes = proyecto.imagen_url.split(',') %}
+            <div id="carruselProyecto" class="carousel slide mb-5 shadow-sm rounded-4 overflow-hidden border" data-bs-ride="carousel">
+                
+                <div class="carousel-indicators">
+                    {% for img in imagenes %}
+                        <button type="button" data-bs-target="#carruselProyecto" data-bs-slide-to="{{ loop.index0 }}" class="{% if loop.first %}active{% endif %}"></button>
+                    {% endfor %}
+                </div>
+
+                <div class="carousel-inner bg-light">
+                    {% for img in imagenes %}
+                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                        <img src="{{ img.strip() }}" class="d-block w-100" alt="Captura del sistema" style="max-height: 500px; object-fit: contain;">
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                {% if imagenes|length > 1 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#carruselProyecto" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carruselProyecto" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="p-4 bg-light rounded-4 mb-4 border">
+            <span class="text-dark fw-bold d-block mb-3 small text-uppercase tracking-wider">
+                {{ t['stack_utilizado'] }}
+            </span>
+            <div class="d-flex flex-wrap gap-2">
+                {% for tech in proyecto.tecnologias.split(',') %}
+                    <span class="tech-badge bg-white shadow-sm border">{{ tech.strip() }}</span>
+                {% endfor %}
+            </div>
         </div>
 
-        <hr class="my-4 text-muted">
+        <hr class="my-5 text-muted">
 
-        <h4 class="fw-bold text-dark mb-3">{{ t['sobre_proy'] }}</h4>
+        <h4 class="fw-bold text-dark mb-4">{{ t['sobre_proy'] }}</h4>
         <p class="fs-5 text-secondary lh-lg" style="white-space: pre-line;">
             {{ proyecto.descripcion_es if lang == 'es' else proyecto.descripcion_en }}
         </p>
 
-        <div class="mt-5 d-flex flex-wrap gap-3">
+        <div class="mt-5 pt-4 d-flex flex-wrap gap-3 border-top">
             {% if proyecto.link_repo %}
             {% set repos = proyecto.link_repo.split(',') %}
 
             {% for repo in repos %}
-            <a href="{{ repo.strip() }}" target="_blank" class="btn btn-custom-dark btn-lg px-4 fs-6 shadow-sm">
+            <a href="{{ repo.strip() }}" target="_blank" class="btn btn-dark btn-lg px-4 fs-6 shadow-sm rounded-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                     class="bi bi-github me-2" viewBox="0 0 16 16">
                     <path
                         d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
                 </svg>
                 {% if repos|length > 1 %}
-                {% if loop.index == 1 %} Código Frontend {% else %} Código Backend {% endif %}
+                    {% if loop.index == 1 %} Código Frontend {% else %} Código Backend {% endif %}
                 {% else %}
-                {{ t['btn_repo'] }}
+                    {{ t['btn_repo'] }}
                 {% endif %}
             </a>
             {% endfor %}
             {% endif %}
 
             {% if proyecto.link_deploy %}
-            <a href="{{ proyecto.link_deploy }}" target="_blank" class="btn btn-success btn-lg px-4 fs-6 shadow-sm">
+            <a href="{{ proyecto.link_deploy }}" target="_blank" class="btn btn-success btn-lg px-4 fs-6 shadow-sm rounded-3">
                 {{ t['btn_web'] }}
             </a>
             {% endif %}

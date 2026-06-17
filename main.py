@@ -28,6 +28,7 @@ class Proyecto(db.Model):
     tecnologias = db.Column(db.String(200), nullable=False) 
     link_repo = db.Column(db.String(200), nullable=True)
     link_deploy = db.Column(db.String(200), nullable=True)
+    imagen_url = db.Column(db.Text, nullable=True)  # URL de Cloudinary
 
 with app.app_context():
     db.create_all()
@@ -152,6 +153,8 @@ def descargar_cv():
         )
     except FileNotFoundError:
         abort(404)
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)

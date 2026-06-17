@@ -48,7 +48,17 @@
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             {% for proy in proyectos %}
             <div class="col">
-                <div class="card h-100 shadow-sm portfolio-card d-flex flex-column">
+                <div class="card h-100 shadow-sm portfolio-card d-flex flex-column overflow-hidden">
+                    
+                    {% if proy.imagen_url %}
+                        {% set cover = proy.imagen_url.split(',')[0] %}
+                        <img src="{{ cover.strip() }}" class="card-img-top border-bottom" alt="Portada del proyecto" style="height: 220px; object-fit: cover; object-position: top;">
+                    {% else %}
+                        <div class="card-img-top bg-light border-bottom d-flex align-items-center justify-content-center" style="height: 220px;">
+                            <span class="text-muted small fw-medium">Sin imagen</span>
+                        </div>
+                    {% endif %}
+
                     <div class="card-body p-4 d-flex flex-column">
                         
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -82,6 +92,11 @@
                 </div>
             </div>
             {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="p-5 border rounded-3 bg-white shadow-sm">
+                    <p class="text-muted fs-5 mb-0">No se encontraron proyectos con la tecnología seleccionada.</p>
+                </div>
+            </div>
             {% endfor %}
         </div>
     </section>
